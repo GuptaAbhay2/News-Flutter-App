@@ -18,12 +18,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   void initState() {
     super.initState();
-    // Screen khulte hi data fetch karo
     Future.microtask(() => 
       context.read<NewsProvider>().fetchNews(widget.category, isRefresh: true)
     );
 
-    // Scroll listener: jab user neeche pahuche toh fetchMoreNews() call karo
     _scrollController.addListener(() {
       if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
         context.read<NewsProvider>().fetchMoreNews();
@@ -54,7 +52,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             onRefresh: () => provider.fetchNews(widget.category, isRefresh: true),
             child: ListView.builder(
               controller: _scrollController,
-              itemCount: provider.articles.length + 1, // +1 for loading indicator at bottom
+              itemCount: provider.articles.length + 1, 
               itemBuilder: (context, index) {
                 if (index == provider.articles.length) {
                   return provider.isFetchingMore 
