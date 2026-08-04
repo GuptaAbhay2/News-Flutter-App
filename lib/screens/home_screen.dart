@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'category_screen.dart';
-import 'bookmarks_screen.dart'; 
+import 'bookmarks_screen.dart';
+import 'search_screen.dart'; 
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,6 +17,20 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('News Categories'),
         actions: [
+
+          IconButton(
+            icon: const Icon(Icons.search),
+            tooltip: 'Search News',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SearchScreen(),
+                ),
+              );
+            },
+          ),
+
           IconButton(
             icon: const Icon(Icons.bookmark),
             tooltip: 'Saved Articles',

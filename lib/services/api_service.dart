@@ -16,13 +16,36 @@ class ApiService {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         List articlesJson = data['articles'];
-      
+        
         return articlesJson
             .where((json) => json['title'] != '[Removed]' && json['url'] != null)
             .map((json) => Article.fromJson(json))
             .toList();
       } else {
         throw Exception('Failed to load news');
+      }
+    } catch (e) {
+      throw Exception('Network error: $e');
+    }
+  }
+
+  Future<List<Article>> searchNews(String query) async {
+    final url = Uri.parse(
+        '$_baseUrl/everything?q=$query&pageSize=20&apiKey=$_apiKey');
+
+    try {
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        List articlesJson = data['articles'];
+
+        return articlesJson
+            .where((json) => json['title'] != '[Removed]' && json['url'] != null)
+            .map((json) => Article.fromJson(json))
+            .toList();
+      } else {
+        throw Exception('Failed to search news');
       }
     } catch (e) {
       throw Exception('Network error: $e');
